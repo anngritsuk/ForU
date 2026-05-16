@@ -19,6 +19,7 @@ import { connectDB } from './db.js';
 import feedRoutes from './routes/feed.js';
 import sourcesRoutes from './routes/sources.js';
 import eventsRoutes from './routes/events.js';
+import interestsRoutes from './routes/interests.js';
 
 async function main() {
   // 1. База.
@@ -43,6 +44,7 @@ async function main() {
   app.use('/feed', feedRoutes);
   app.use('/sources', sourcesRoutes);
   app.use('/events', eventsRoutes);
+  app.use('/interests', interestsRoutes);
 
   // 6. Слушаем порт.
   app.listen(config.apiPort, () => {

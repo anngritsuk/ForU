@@ -1,0 +1,380 @@
+/* ====================================================================
+   SourcesPage — стили экрана управления источниками.
+   Перенесены из preview/15-source-rows.html и preview/17-empty-state.html.
+   Кнопки — по preview/09-buttons.html (primary / ghost / danger).
+   ==================================================================== */
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+/* ── Шапка ─────────────────────────────────────────────────────── */
+
+.header {
+  margin-bottom: 24px;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--ink-0);
+  font-variation-settings: 'opsz' 48;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ── Кнопки (по preview/09-buttons.html) ───────────────────────── */
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              color 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Primary — bordeaux (bord-400) */
+.btnPrimary {
+  background: var(--bord-400);
+  color: #ffffff;
+}
+.btnPrimary:hover:not(:disabled) {
+  background: var(--bord-500);
+}
+.btnPrimary:active:not(:disabled) {
+  background: var(--bord-600);
+}
+.btnPrimary:disabled {
+  background: var(--bg-sunken);
+  color: var(--ink-4);
+  cursor: not-allowed;
+}
+
+/* Ghost */
+.btnGhost {
+  background: transparent;
+  color: var(--ink-1);
+}
+.btnGhost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+.btnGhost:disabled {
+  color: var(--ink-4);
+  cursor: not-allowed;
+}
+
+/* Danger */
+.btnDanger {
+  background: transparent;
+  color: var(--rust);
+  border-color: #E0CCC4;
+}
+.btnDanger:hover:not(:disabled) {
+  background: var(--rust-bg);
+}
+.btnDanger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Small modifier */
+.btnSm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* ── Форма добавления ───────────────────────────────────────────── */
+
+.addForm {
+  margin-top: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--paper-0);
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--ink-0);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--bord-300);
+  box-shadow: 0 0 0 3px var(--bord-50);
+}
+
+.select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--paper-0);
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--ink-0);
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--bord-300);
+}
+
+.formRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.formError {
+  font-size: 12px;
+  color: var(--rust);
+  margin: 0;
+}
+
+.pageError {
+  font-size: 13px;
+  color: var(--rust);
+  margin-bottom: 16px;
+}
+
+/* ── Список источников (по preview/15-source-rows.html) ─────────── */
+
+.list {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 80ms ease;
+}
+.row:last-child {
+  border-bottom: none;
+}
+.row:hover {
+  background: var(--paper-0);
+}
+
+.handle {
+  color: var(--ink-3);
+  font-size: 14px;
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+  letter-spacing: -2px;
+}
+
+/* Цветной квадрат с первой буквой вместо favicon. */
+.favicon {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 14;
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.srcName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.srcUrl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stats {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── Полоса веса ────────────────────────────────────────────────── */
+
+.weightGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Фоновая полоса */
+.wBar {
+  width: 60px;
+  height: 5px;
+  background: var(--bg-sunken);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* Заливка — цвет меняется в зависимости от веса, как в weight motif. */
+.wFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 300ms ease;
+}
+
+.wFillHot { background: var(--bord-400); }
+.wFillMid { background: var(--bord-200); }
+.wFillCold { background: var(--ink-4); }
+
+.wNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-1);
+  width: 24px;
+  text-align: right;
+}
+
+.wNumDim {
+  color: var(--ink-2);
+}
+
+/* ── Статусные бейджи (по preview/11-chips-tags.html) ───────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.badgeOk {
+  background: var(--moss-bg);
+  color: var(--moss);
+}
+
+.badgeErr {
+  background: var(--rust-bg);
+  color: var(--rust);
+}
+
+.badgePending {
+  background: var(--slate-50);
+  color: var(--slate-400);
+}
+
+/* ── Действия строки ────────────────────────────────────────────── */
+
+.rowActions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Пустое состояние (по preview/17-empty-state.html) ──────────── */
+
+.empty {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-default);
+  border-radius: 10px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.emptyGlyph {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--paper-0);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink-0);
+  font-variation-settings: 'opsz' 24;
+}
+
+.emptyMsg {
+  font-size: 13px;
+  color: var(--ink-2);
+  max-width: 360px;
+  line-height: 1.5;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: 'opsz' 14;
+  margin-bottom: 4px;
+}

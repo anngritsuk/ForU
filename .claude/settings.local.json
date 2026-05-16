@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config *)",
+      "Bash(env)",
+      "Read(//Users/anna/**)",
+      "Read(//Users/anna/Library/Application Support/Code/User/**)"
+    ]
+  }
+}
