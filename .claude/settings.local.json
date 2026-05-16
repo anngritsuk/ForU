@@ -4,7 +4,8 @@
       "Bash(git config *)",
       "Bash(env)",
       "Read(//Users/anna/**)",
-      "Read(//Users/anna/Library/Application Support/Code/User/**)"
+      "Read(//Users/anna/Library/Application Support/Code/User/**)",
+      "Bash(git -C /Users/anna/Documents/ForU log --oneline -20)"
     ]
   }
 }
