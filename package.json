@@ -1,0 +1,16 @@
+{
+  "name": "foru",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ForU — персонализированная агрегация информационных потоков (дипломный проект)",
+  "scripts": {
+    "// =============================== //": "Корневые скрипты — для удобного запуска всех частей из одного места.",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f mongo",
+    "web": "npm --prefix apps/web run dev",
+    "api": "npm --prefix apps/api run dev",
+    "ml": "cd apps/ml && python -m uvicorn main:app --reload --port 8000",
+    "install:all": "npm --prefix apps/web install && npm --prefix apps/api install && cd apps/ml && pip install -r requirements.txt"
+  }
+}

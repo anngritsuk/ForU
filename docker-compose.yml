@@ -1,0 +1,85 @@
+# =====================================================================
+# Docker Compose — поднимает все сервисы ForU одной командой:
+#
+#   docker compose up --build
+#
+# Сервисы и порты (на хосте):
+#   mongo  → localhost:27017
+#   api    → localhost:4000
+#   ml     → localhost:8000
+#   web    → localhost:5173
+#
+# Данные MongoDB хранятся в именованном volume foru-mongo-data.
+# Чтобы стереть всё: docker compose down -v
+# =====================================================================
+
+services:
+
+  mongo:
+    image: mongo:7
+    container_name: foru-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: foru
+      MONGO_INITDB_ROOT_PASSWORD: foru
+      MONGO_INITDB_DATABASE: foru
+    volumes:
+      - foru-mongo-data:/data/db
+
+  api:
+    build:
+      context: ./apps/api
+    container_name: foru-api
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      API_PORT: 4000
+      # Внутри Docker-сети Mongo доступна по имени сервиса "mongo".
+      MONGO_URI: mongodb://foru:foru@mongo:27017/foru?authSource=admin
+      # ML-сервис тоже внутри сети — обращаемся по имени "ml".
+      ML_SERVICE_URL: http://ml:8000
+      JWT_SECRET: foru-dev-secret-change-me
+      # Polling нужен для hot-reload на macOS с Docker Desktop.
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - mongo
+    volumes:
+      # Монтируем исходники — tsx watch подхватывает изменения.
+      - ./apps/api:/app
+      # Анонимный volume поверх bind-mount — контейнерный node_modules
+      # не перезаписывается папкой с хоста.
+      - /app/node_modules
+
+  ml:
+    build:
+      context: ./apps/ml
+    container_name: foru-ml
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/ml:/app
+      # Изолируем venv хоста от контейнера (он собран под другую ОС).
+      - /app/.venv
+
+  web:
+    build:
+      context: ./apps/web
+    container_name: foru-web
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      # Браузер обращается к API напрямую через прокинутый порт хоста.
+      VITE_API_URL: http://localhost:4000
+    depends_on:
+      - api
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+
+volumes:
+  foru-mongo-data:

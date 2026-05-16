@@ -1,0 +1,35 @@
+/* ====================================================================
+   Стили FeedPage. Reading view max-width 680px — но лента шире (это
+   список карточек, не сама статья). Ограничим контейнер ~880px для
+   комфортного чтения списка на широких мониторах.
+   ==================================================================== */
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: var(--sp-6, 24px);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--ink-0);
+  font-variation-settings: 'opsz' 48;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4, 16px); /* Card grid gutters из README. */
+}
