@@ -1,0 +1,37 @@
+/* ====================================================================
+   SavedPage — добавки поверх FeedPage.module.css (его страница реюзит).
+   Здесь живут только те классы, которых нет в FeedPage:
+   ряд шапки с кнопкой «Архивировать всё» в правом краю.
+   ==================================================================== */
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.archiveAllBtn {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  padding: 7px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--dur-fast, 120ms), color var(--dur-fast, 120ms),
+    border-color var(--dur-fast, 120ms);
+}
+
+.archiveAllBtn:hover {
+  background: var(--bord-50, var(--bg-sunken));
+  color: var(--bord-500);
+  border-color: var(--bord-300, var(--border-default));
+}

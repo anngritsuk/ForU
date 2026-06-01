@@ -1,0 +1,313 @@
+/* ====================================================================
+   AddSourceModal — модалка добавления источника с auto-discover RSS.
+   ==================================================================== */
+
+.container {
+  width: 540px;
+  max-width: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--bord-50);
+  color: var(--bord-400);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink-0);
+  margin: 0 0 4px;
+  font-variation-settings: 'opsz' 36;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.fieldHint {
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.input {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-app);
+  color: var(--ink-0);
+  transition: border-color 120ms ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--bord-400);
+}
+
+.input:disabled {
+  background: var(--bg-sunken);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.error {
+  font-size: 13px;
+  color: var(--rust);
+  background: var(--rust-bg, rgba(156, 58, 43, 0.08));
+  border: 1px solid rgba(156, 58, 43, 0.2);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+
+.notice {
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+
+/* ── Список кандидатов ──────────────────────────────────────────── */
+
+.candList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.candRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.candRowSelected {
+  border-color: var(--bord-300);
+  background: var(--bord-50);
+}
+
+.candCheck {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.candCheck input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candCheckBox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--bord-300);
+  background: var(--paper-1);
+  color: var(--text-on-accent);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.candRowSelected .candCheckBox {
+  background: var(--bord-400);
+  border-color: var(--bord-400);
+  color: var(--text-on-accent);
+}
+
+.candBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.candName {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-0);
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 120ms ease;
+}
+
+.candName:focus {
+  outline: none;
+  border-bottom: 1px solid var(--bord-300);
+}
+
+.candName:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.candUrl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.candCat {
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--paper-1);
+  color: var(--ink-1);
+  cursor: pointer;
+}
+
+.candCat:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+/* ── Кнопки и подвал ────────────────────────────────────────────── */
+
+.actionsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.actionsGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  color: var(--bord-400);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.linkButton:hover:not(:disabled) {
+  color: var(--bord-500);
+}
+
+.linkButton:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.ghost,
+.primary {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--border-default);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+
+.primary {
+  background: var(--bord-400);
+  color: var(--text-on-accent);
+  border: 1px solid var(--bord-400);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--bord-500);
+  border-color: var(--bord-500);
+}
+
+.ghost:disabled,
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -60,10 +60,17 @@ services:
     restart: unless-stopped
     ports:
       - "8000:8000"
+    environment:
+      # Куда sentence-transformers / HuggingFace кладут скачанные модели.
+      # Указываем явно, чтобы привязать к именованному volume ниже и не
+      # перекачивать ~470 МБ при каждом ребилде образа.
+      HF_HOME: /root/.cache/huggingface
     volumes:
       - ./apps/ml:/app
       # Изолируем venv хоста от контейнера (он собран под другую ОС).
       - /app/.venv
+      # Кэш моделей HuggingFace — переживает docker compose down/up.
+      - foru-ml-hf-cache:/root/.cache/huggingface
 
   web:
     build:
@@ -83,3 +90,4 @@ services:
 
 volumes:
   foru-mongo-data:
+  foru-ml-hf-cache:

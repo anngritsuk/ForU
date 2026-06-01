@@ -1,0 +1,110 @@
+<mxfile>
+  <diagram id="api-2-3" name="Архитектура серверной части">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="req" value="Входящий HTTP-запрос&#10;(cookie: token, refresh_token)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mw" value="Middleware-стек" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="240" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="mw1" value="cookieParser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="48" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mw2" value="cors (credentials)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="98" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mw3" value="express.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="148" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mw4" value="requireAuth&#10;(проверка JWT + Session)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="198" width="200" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mw5" value="requireAdmin&#10;(для /admin/*)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;dashed=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="262" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mw6" value="обработчик маршрута" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="322" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mw7" value="errorHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="372" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mw8" value="JSON-ответ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="mw">
+          <mxGeometry x="20" y="430" width="200" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="layers" value="Бизнес-логика" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="360" y="130" width="440" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="routes" value="routes/&#10;&#10;auth · sources · feed · events · saved&#10;hidden · articles · interests&#10;analytics · notifications · admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="layers">
+          <mxGeometry x="20" y="48" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="services" value="services/&#10;&#10;ranking · userTaste · vector · decay&#10;jwt · session · password · totp · backupCodes&#10;notifications · email · poll · snapshot · mlClient" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="layers">
+          <mxGeometry x="20" y="188" width="400" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="models" value="models/&#10;&#10;User · Session · Source · Article&#10;Event · TopicWeight · SavedArticle · HiddenArticle&#10;Notification · WeightSnapshot · *_tokens" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="layers">
+          <mxGeometry x="20" y="348" width="400" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-r-s" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="layers" source="routes" target="services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s-m" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="layers" source="services" target="models">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cron" value="node-cron (в том же процессе)" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="130" width="300" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="cron1" value="0 * * * *&#10;опрос всех активных источников" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="cron">
+          <mxGeometry x="14" y="42" width="272" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="cron2" value="0 3 * * *&#10;daily decay весов (× 0.99)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="cron">
+          <mxGeometry x="14" y="98" width="272" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="cron3" value="5 * * * *&#10;снимок весов в WeightSnapshot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="cron">
+          <mxGeometry x="14" y="154" width="272" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="cron4" value="0 * * * * и 15 * * * *&#10;генераторы 4 уведомлений&#10;(фильтр по локальному часу)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="cron">
+          <mxGeometry x="14" y="210" width="272" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mlc" value="mlClient.ts&#10;(мост к ML-сервису)&#10;&#10;POST /parse · /embed&#10;POST /extract · /discover-rss" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="860" y="440" width="300" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ml-ext" value="apps/ml (FastAPI)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F6F1E8;strokeColor=#3B362D;dashed=1;fontColor=#3B362D;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="600" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db-ext" value="MongoDB" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F6F1E8;strokeColor=#3B362D;dashed=1;fontColor=#3B362D;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="690" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-req-mw" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;" edge="1" parent="1" source="req" target="mw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mw-rt" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mw6" target="routes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-md-db" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;dashed=1;" edge="1" parent="1" source="models" target="db-ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cron-s" value="запуск задач" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;dashed=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="cron" target="services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mlc-ml" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;" edge="1" parent="1" source="mlc" target="ml-ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s-mlc" value="вызовы ML" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="services" target="mlc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

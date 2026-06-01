@@ -1,0 +1,678 @@
+/* ====================================================================
+   AnalyticsPage — единственный экран с тёмным фоном (по README дизайн-
+   системы). Используем токены --night-* для фона и инвертированные
+   соответствия --paper / --ink для текста.
+
+   Контент — на полной ширине (не ограничиваем 880px как ленту), потому
+   что дашборду нужно дыхание для сетки 2×2.
+   ==================================================================== */
+
+.page {
+  /* Расширяем экран до краёв main: отрицательный margin компенсирует
+     внутренние отступы AppShell (padding: var(--sp-6) в App.module.css),
+     чтобы тёмный фон ушёл до ребра. min-height гарантирует, что фон
+     заполнит вьюпорт даже когда данных мало. */
+  margin: calc(var(--sp-6) * -1);
+  padding: var(--sp-8, 32px);
+  min-height: 100vh;
+  background: var(--night-0);
+  color: #E8E2D6; /* тёплый off-white, аналог paper на тёмном */
+}
+
+/* ── Шапка ────────────────────────────────────────────────────────── */
+.header {
+  margin-bottom: var(--sp-8, 32px);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 48;
+  letter-spacing: -0.02em;
+  color: #F4EFE4;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #B5AFA3; /* приглушённый светлый — аналог --ink-2 на тёмном */
+}
+
+/* ── Hero-карточка с 4 KPI и bar-chart ────────────────────────────
+   Первый блок аналитики. Большая карточка с крупной типографикой —
+   первое впечатление комиссии на демо. Реализована тонкой картой
+   на --night-1 над основной сеткой; KPI разделены вертикальными
+   bord-линиями. */
+
+.hero {
+  background: var(--night-1);
+  border: 1px solid var(--night-edge);
+  border-radius: 12px;
+  padding: 24px 28px 28px;
+  margin-bottom: var(--sp-5, 20px);
+}
+
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4, 16px);
+  margin-bottom: var(--sp-5, 20px);
+}
+
+.heroEyebrow {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8B857B;
+}
+
+/* Period switcher — три чипа на pill-rail. Активный заливается ember. */
+.heroPeriods {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--night-edge);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.heroPeriod {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: #B5AFA3;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.heroPeriod:hover:not(:disabled):not(.heroPeriodActive) {
+  color: #F4EFE4;
+}
+
+.heroPeriod:focus-visible {
+  outline: 2px solid var(--ember-400);
+  outline-offset: 2px;
+}
+
+.heroPeriod:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.heroPeriodActive {
+  background: var(--ember-400);
+  color: #FFFFFF;
+}
+
+/* KPI ряд из 4 блоков. Разделители — тонкие линии между блоками. */
+.heroKpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: var(--sp-6, 24px);
+}
+
+.heroKpi {
+  padding: 8px 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.heroKpi:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.heroKpi:last-child {
+  padding-right: 0;
+}
+
+/* Крупное число. Fraunces в display-режиме, opsz 144 — рекомендуется
+   дизайн-системой для «hero»-чисел. Размер через clamp() — на узких
+   экранах не вылезет, на широких — крупно и весомо. */
+.heroKpiNumber {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144;
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #F4EFE4;
+  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.heroKpiSuffix {
+  font-size: 0.35em;
+  font-weight: 400;
+  color: #8B857B;
+  letter-spacing: 0;
+  font-variation-settings: 'opsz' 24;
+}
+
+/* Тренд: положительный — ember (тёплый), отрицательный — приглушённый
+   светлый bord, чтобы «минус» не кричал, а «плюс» был замечен. */
+.heroKpiPositive {
+  color: var(--ember-300);
+}
+
+.heroKpiNegative {
+  color: #B89A88;
+}
+
+.heroKpiLabel {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8B857B;
+}
+
+/* На узких экранах KPI ложатся 2×2, разделители съезжают. */
+@media (max-width: 720px) {
+  .heroKpis {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+  .heroKpi {
+    border-left: none;
+    padding: 0;
+  }
+  .heroKpi:nth-child(2n) {
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    padding-left: 20px;
+  }
+}
+
+/* Bar-chart «минуты по дням недели» */
+.heroBarChart {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: var(--sp-4, 16px);
+}
+
+.heroBarHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #E8E2D6;
+}
+
+.heroBarMeta {
+  font-size: 10px;
+  color: #8B857B;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heroBars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  align-items: end;
+  height: 110px;
+}
+
+.heroBarCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+/* Track — фон столбика, всегда 100% высоты колонки. */
+.heroBarTrack {
+  width: 100%;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  /* fill «отрастает» снизу */
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Fill — высота управляется CSS-переменной --h (0..1). Цвет ember,
+   плавное появление при первом рендере. */
+.heroBarFill {
+  width: 100%;
+  height: calc(var(--h, 0) * 100%);
+  background: var(--ember-400);
+  border-radius: 4px 4px 0 0;
+  /* Минимум 3% — чтобы маленькие, но ненулевые значения были видны. */
+  min-height: 3%;
+  transition: height var(--dur-slow, 320ms) var(--ease-out, ease);
+}
+
+/* Если ratio = 0 — fill вообще не показываем (без min-height-обмана). */
+.heroBarFill[style*="--h: 0.000"] {
+  min-height: 0;
+}
+
+.heroBarValue {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #8B857B;
+  height: 12px; /* фиксируем — чтобы шкала дней не «прыгала» */
+}
+
+.heroBarDay {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: #B5AFA3;
+}
+
+.heroBarsEmpty {
+  font-size: 12px;
+  color: #8B857B;
+  font-style: italic;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 12;
+  padding: 24px 0;
+  text-align: center;
+}
+
+/* ── Сетка дашборда ───────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-5, 20px);
+}
+
+/* Узкие экраны — одна колонка. */
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Карточка-блок дашборда ───────────────────────────────────────── */
+.card {
+  background: var(--night-1);
+  border: 1px solid var(--night-edge);
+  border-radius: 10px;
+  padding: 18px 20px 20px;
+}
+
+/* «Широкая» карточка занимает обе колонки сетки. */
+.cardWide {
+  grid-column: 1 / -1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4, 16px);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  color: #F4EFE4;
+}
+
+.cardMeta {
+  font-size: 11px;
+  color: #8B857B;
+  /* eyebrow-стиль — по дизайн-системе для метаданных в верхнем правом углу */
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.empty {
+  font-size: 13px;
+  color: #8B857B;
+  padding: var(--sp-3, 12px) 0;
+}
+
+.subhead {
+  font-size: 11px;
+  color: #8B857B;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ── Список с горизонтальной полосой веса (используется в блоках 1 и 2) */
+.weightList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weightRow {
+  display: grid;
+  /* имя | полоса | значение — фиксируем колонки, чтобы значения
+     выровнялись по правому краю и не «прыгали». */
+  grid-template-columns: 160px 1fr 64px;
+  gap: 12px;
+  align-items: center;
+}
+
+.weightName {
+  font-size: 13px;
+  color: #E8E2D6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weightTrack {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.weightFill {
+  height: 100%;
+  background: var(--ember-400);
+  border-radius: 999px;
+  /* Лёгкая анимация при первом появлении полосы — без bouncing,
+     просто плавное «вырастание» из левого края. */
+  transition: width var(--dur-slow, 320ms) var(--ease-out, ease);
+}
+
+.weightValue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #B5AFA3;
+  text-align: right;
+}
+
+/* ── Двухколоночная вёрстка для блока «Топ недели» ────────────────── */
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-6, 24px);
+}
+
+@media (max-width: 640px) {
+  .twoCols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rankList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rankRow {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+  color: #E8E2D6;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.rankNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8B857B;
+}
+
+.rankLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rankValue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ember-200);
+}
+
+/* ── Тепловая карта активности ────────────────────────────────────── */
+.heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.heatHourLabels {
+  display: grid;
+  /* 28px под колонку дней + 24 равных колонки */
+  grid-template-columns: 28px repeat(24, 1fr);
+  gap: 3px;
+  align-items: end;
+  font-size: 10px;
+  color: #6F6A60;
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+
+.heatHourLabel {
+  text-align: center;
+}
+
+.heatRow {
+  display: grid;
+  grid-template-columns: 28px repeat(24, 1fr);
+  gap: 3px;
+  align-items: center;
+}
+
+.heatDayLabel {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: #8B857B;
+  text-align: right;
+  padding-right: 4px;
+}
+
+.heatCell {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform var(--dur-fast, 120ms);
+}
+
+.heatCell:hover {
+  /* Лёгкая подсветка ячейки при наведении — нативный title
+     даёт текст «Пн 14:00 — 5 событий». */
+  transform: scale(1.4);
+  outline: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 1;
+}
+
+/* Пять дискретных уровней «жара» — от пустоты до плотного ember. */
+.heat0 { background: rgba(255, 255, 255, 0.05); }
+.heat1 { background: rgba(184, 96, 96, 0.30); }   /* bord-300 с прозрачностью */
+.heat2 { background: rgba(184, 96, 96, 0.55); }
+.heat3 { background: var(--ember-300); }
+.heat4 { background: var(--ember-400); }
+
+.heatLegend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 10px;
+  color: #8B857B;
+  font-family: var(--font-mono);
+}
+
+.heatLegend .heatCell {
+  width: 12px;
+  height: 12px;
+  aspect-ratio: auto;
+  flex-shrink: 0;
+}
+
+/* ── Эволюция весов (line-chart) ──────────────────────────────────── */
+
+.chartControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4, 16px);
+  margin-bottom: var(--sp-4, 16px);
+  flex-wrap: wrap;
+}
+
+/* Таб-переключатель «Источники / Темы» — слева. */
+.chartTabs {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.chartTab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: #B5AFA3;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms), color var(--dur-fast, 120ms);
+}
+
+.chartTab:hover {
+  color: #E8E2D6;
+}
+
+.chartTabActive,
+.chartTabActive:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #F4EFE4;
+}
+
+/* Период (24ч / 7д / 30д) — справа, в едином визуальном ритме с табами. */
+.chartPeriods {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.chartPeriod {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8B857B;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast, 120ms), color var(--dur-fast, 120ms);
+}
+
+.chartPeriod:hover {
+  color: #E8E2D6;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.chartPeriodActive,
+.chartPeriodActive:hover {
+  border-color: var(--ember-400);
+  color: var(--ember-200);
+}
+
+/* Контейнер SVG: задаём фиксированный height и растягиваем по ширине.
+   preserveAspectRatio="none" в SVG разрешает «свободный» stretch.
+   Это нормально для line-chart, потому что наклон линий читается
+   ОТНОСИТЕЛЬНО (выше/ниже), а не как «угол наклона». */
+.chartWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3, 12px);
+}
+
+.chartSvg {
+  width: 100%;
+  height: 240px;
+  display: block;
+}
+
+.chartGrid {
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 1;
+  /* Тонкий пунктир — отделить вспомогательные линии от данных. */
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.chartAxisLabel {
+  fill: #6F6A60;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+/* Легенда под графиком. Сетка из 1–3 колонок в зависимости от ширины:
+   на узких экранах — одна колонка, иначе раскладываем по строкам. */
+.chartLegend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chartLegendItem {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 12px;
+  color: #E8E2D6;
+}
+
+.chartLegendSwatch {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.chartLegendLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chartLegendValue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #B5AFA3;
+}
+
+/* Подсказка про POST /admin/snapshot в пустом состоянии графика. */
+.codeHint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #E8E2D6;
+}

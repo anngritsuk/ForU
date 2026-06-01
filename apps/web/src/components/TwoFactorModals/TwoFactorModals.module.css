@@ -1,0 +1,346 @@
+/* ====================================================================
+   TwoFactorModals — общие стили для трёх модалок 2FA:
+   EnableTwoFactorModal, DisableTwoFactorModal, RegenerateBackupCodesModal.
+
+   Берём за основу палитру и расстановку ChangePasswordModal — чтобы
+   все Security-модалки выглядели одинаково в духе дизайн-системы
+   (CLAUDE.md §2): иконка в скруглённом квадрате слева, Fraunces 22 в
+   заголовке, italic-подзаголовок. Размер 480 px (на 40 px шире
+   ChangePasswordModal) — внутри много содержимого: QR, моноширинный
+   секрет, инпуты, backup-коды списком.
+   ==================================================================== */
+
+.container {
+  width: 480px;
+  max-width: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--bord-50);
+  color: var(--bord-400);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink-0);
+  margin: 0 0 4px;
+  font-variation-settings: 'opsz' 36;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* ─────────────────────── Шаги мастера включения 2FA ──────────────── */
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stepActive {
+  color: var(--bord-400);
+  font-weight: 600;
+}
+
+.stepDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  opacity: 0.5;
+}
+
+/* ─────────────────────── Поля формы ──────────────────────────────── */
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.fieldHint {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.input {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-app);
+  color: var(--ink-0);
+  transition: border-color var(--dur-fast, 120ms);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--bord-400);
+}
+
+/* TOTP-инпут — крупные цифры моноширинно, центр, разрядка букв.
+   Совпадает с тем, как код приходит «123 456» из аутентификатора. */
+.codeInput {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-align: center;
+  padding: 11px 12px;
+}
+
+/* ─────────────────────── QR-код и секрет ─────────────────────────── */
+
+.qrBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-sunken);
+  border-radius: var(--r-lg, 10px);
+  border: 1px solid var(--border-subtle);
+}
+
+.qrImage {
+  width: 200px;
+  height: 200px;
+  /* Белый фон под QR — иначе на тёплом paper-фоне сканер может не
+     распознать (контраст падает). */
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.qrCaption {
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.secretBox {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-0);
+  word-break: break-all;
+}
+
+.secretText {
+  flex: 1;
+  letter-spacing: 0.06em;
+}
+
+.copyBtn {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px solid var(--border-default);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast, 120ms);
+}
+
+.copyBtn:hover {
+  background: var(--bg-sunken);
+  color: var(--ink-0);
+}
+
+/* ─────────────────────── Backup-коды список ──────────────────────── */
+
+.warningBlock {
+  background: rgba(217, 112, 26, 0.08);
+  border: 1px solid rgba(217, 112, 26, 0.25);
+  color: var(--ember-600, #8a4413);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.codesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 14px;
+  padding: 16px;
+  background: var(--bg-sunken);
+  border-radius: var(--r-lg, 10px);
+  border: 1px solid var(--border-subtle);
+}
+
+.codeItem {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink-0);
+  letter-spacing: 0.04em;
+  padding: 4px 0;
+}
+
+.codesActions {
+  display: flex;
+  gap: 8px;
+}
+
+.codesActionBtn {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 7px 10px;
+  background: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms);
+}
+
+.codesActionBtn:hover {
+  background: var(--bg-app);
+}
+
+/* «Я сохранил коды» — обязательный чекбокс перед завершением мастера. */
+.savedCheckLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-1);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.savedCheckLabel input {
+  margin-top: 3px;
+}
+
+/* ─────────────────────── Ошибки и подвал ─────────────────────────── */
+
+.error {
+  font-size: 13px;
+  color: var(--rust, #9c3a2b);
+  background: var(--rust-bg, rgba(156, 58, 43, 0.08));
+  border: 1px solid rgba(156, 58, 43, 0.2);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+
+.success {
+  font-size: 13px;
+  color: var(--bord-500);
+  background: rgba(127, 81, 70, 0.08);
+  border: 1px solid rgba(127, 81, 70, 0.2);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost,
+.primary {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--border-default);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+
+.primary {
+  background: var(--bord-400);
+  color: var(--text-on-accent);
+  border: 1px solid var(--bord-400);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--bord-500);
+  border-color: var(--bord-500);
+}
+
+.ghost:disabled,
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

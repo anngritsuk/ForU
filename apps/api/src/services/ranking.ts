@@ -31,6 +31,7 @@
 //   click → +0.05 к w_source и каждому w_topic
 //   save  → +0.10
 //   read  → +0.15
+//   hide  → -0.10 (явное отрицание: пользователь нажал «Скрыть» на карточке)
 //
 //   После прибавки веса ограничиваются [0..1] (clamp).
 //   Раз в сутки все веса умножаются на 0.99 (затухание),
@@ -40,6 +41,7 @@
 
 import type { IArticle } from '../models/Article.js';
 import type { ISource } from '../models/Source.js';
+import { cosine } from './vector.js';
 
 /**
  * Карта весов тем для одного пользователя.
@@ -81,32 +83,68 @@ export function topicScore(articleTopics: string[], userTopics: TopicWeightMap):
 /**
  * Бонус за совпадение тем с недавним поведением пользователя.
  *
- * На предзащите — простая логика: если хотя бы одна тема статьи
- * совпадает с «горячими» темами пользователя (вес > 0.7) — даём +0.2.
+ * Гибридная схема: два независимых сигнала складываются, общий бонус
+ * ограничен сверху, чтобы score не «вылетал» в небо.
  *
- * После защиты заменим на косинусную близость эмбеддингов.
+ *   1. Тематический бонус (старый): хотя бы одна тема статьи в
+ *      «горячих» (вес > 0.7) → +0.2. Это работает на источниках с
+ *      качественными RSS-тегами (Habr, arXiv) и не требует эмбеддингов.
+ *
+ *   2. Семантический бонус (новый): косинусная близость эмбеддинга
+ *      статьи к «вкусовому вектору» пользователя → до +0.5.
+ *      Работает на всём: семантика не зависит от наличия тегов.
+ *
+ * Если эмбеддинг статьи или taste-вектор отсутствует — соответствующий
+ * слагаемый просто отсутствует, формула остаётся корректной.
+ *
+ * Итог в [0..0.7]: «полностью прохладная» статья получает 0, статья
+ * «и тематически в десятку, и семантически в духе пользователя» —
+ * +0.7 к множителю (т.е. итоговый score умножается на 1.7).
  */
-export function behaviorBoost(articleTopics: string[], userTopics: TopicWeightMap): number {
-  const hot = articleTopics.some((t) => (userTopics[t] ?? 0) > 0.7);
-  return hot ? 0.2 : 0;
+export function behaviorBoost(
+  article: Pick<IArticle, 'topics' | 'embedding'>,
+  userTopics: TopicWeightMap,
+  userTaste: number[] | null = null
+): number {
+  // (1) Тематический сигнал — работает даже без эмбеддингов.
+  const hot = article.topics.some((t) => (userTopics[t] ?? 0) > 0.7);
+  const topicBoost = hot ? 0.2 : 0;
+
+  // (2) Семантический сигнал — только если есть и эмбеддинг, и taste.
+  let semanticBoost = 0;
+  if (userTaste && Array.isArray(article.embedding) && article.embedding.length > 0) {
+    // cosine в [-1, 1], в практике для разных текстов на одной модели
+    // получаем [0..0.7]. Отрицательные «антипатии» игнорируем — это
+    // не аргумент «убрать совсем», а аргумент «не разгонять».
+    const sim = Math.max(0, cosine(article.embedding, userTaste));
+    // Масштабируем cosine к [0..0.5]. Линейно (а не, скажем, sim**2),
+    // чтобы было видно эффект и от средних близостей, не только пиков.
+    semanticBoost = sim * 0.5;
+  }
+
+  return topicBoost + semanticBoost;
 }
 
 /**
  * Главная функция: считает score статьи для пользователя.
  *
- * @param article     — статья (нужны publishedAt и topics)
+ * @param article     — статья (нужны publishedAt, topics, embedding)
  * @param sourceWeight — вес источника этой статьи у пользователя
  * @param userTopics  — карта весов тем пользователя
- * @returns score в диапазоне примерно [0..1.2] (умножается на 1+boost)
+ * @param userTaste   — «вкусовой вектор» пользователя (опционально,
+ *                      см. services/userTaste.ts). Если null — формула
+ *                      работает без семантического boost'а.
+ * @returns score в диапазоне примерно [0..1.7] (умножается на 1+boost)
  */
 export function rankArticle(
-  article: Pick<IArticle, 'publishedAt' | 'topics'>,
+  article: Pick<IArticle, 'publishedAt' | 'topics' | 'embedding'>,
   sourceWeight: number,
-  userTopics: TopicWeightMap
+  userTopics: TopicWeightMap,
+  userTaste: number[] | null = null
 ): number {
   const fresh = freshness(article.publishedAt);
   const topic = topicScore(article.topics, userTopics);
-  const boost = behaviorBoost(article.topics, userTopics);
+  const boost = behaviorBoost(article, userTopics, userTaste);
 
   return sourceWeight * topic * fresh * (1 + boost);
 }
@@ -118,12 +156,19 @@ export function rankArticle(
 /**
  * Прибавка к весу, соответствующая каждому типу события.
  * Это «коэффициент важности» сигнала.
+ *
+ * `hide` — единственный отрицательный delta: пользователь явно нажал «Скрыть»
+ * на карточке, и это сильнее, чем просто «не кликнул» (для последнего сигнала
+ * у нас нет — мы не наблюдаем «пропустил мимо»). Величина -0.10 симметрична
+ * `save` (+0.10): «скрыть» — это противоположность «сохранить», и сигнал
+ * сопоставимой силы. clamp в applyDelta предотвратит уход веса ниже 0.
  */
 export const EVENT_DELTA = {
   view: 0.0,
   click: 0.05,
   save: 0.1,
   read: 0.15,
+  hide: -0.1,
 } as const;
 
 /**

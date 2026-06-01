@@ -10,11 +10,13 @@
 //   - click — пользователь открыл статью (средний сигнал)
 //   - save  — отложил в «Сохранённое» (сильный сигнал)
 //   - read  — дочитал до конца (сильнейший сигнал)
+//   - hide  — явно скрыл статью кнопкой в карточке (негативный сигнал;
+//             понижает веса источника и тем, см. EVENT_DELTA в ranking.ts)
 // =====================================================================
 
 import mongoose, { Schema, type Document } from 'mongoose';
 
-export type EventKind = 'view' | 'click' | 'save' | 'read';
+export type EventKind = 'view' | 'click' | 'save' | 'read' | 'hide';
 
 export interface IEvent extends Document {
   userId: mongoose.Types.ObjectId;
@@ -36,7 +38,7 @@ const EventSchema = new Schema<IEvent>({
   sourceId: { type: Schema.Types.ObjectId, ref: 'Source', required: true, index: true },
   kind: {
     type: String,
-    enum: ['view', 'click', 'save', 'read'],
+    enum: ['view', 'click', 'save', 'read', 'hide'],
     required: true,
   },
   topics: { type: [String], default: [] },

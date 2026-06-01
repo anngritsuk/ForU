@@ -1,0 +1,223 @@
+/* ====================================================================
+   SuggestSourcesModal — модалка «подключить источники под новые темы».
+
+   Визуально близко к ArchiveAllModal (шапка с иконкой 44px + кнопки
+   внизу), но шире — 560 px вместо 480, чтобы рядом с длинными URL
+   и тегами не было претензий к переносам. Список source-карточек
+   повторяет 3-й шаг RegisterPage.
+   ==================================================================== */
+
+.container {
+  width: 560px;
+  max-width: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--ember-50, var(--bg-sunken));
+  color: var(--ember-600, var(--ember-400));
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink-0);
+  margin: 0;
+  font-variation-settings: 'opsz' 36;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.statusBlock,
+.empty {
+  padding: 14px;
+  background: var(--bg-app);
+  border: 1px dashed var(--border-default);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.error {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--rust);
+  background: var(--rust-bg);
+  border: 1px solid rgba(156, 58, 43, 0.2);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms),
+              border-color var(--dur-fast, 120ms);
+}
+
+.row:hover:not(.rowDisabled) {
+  background: var(--bg-sunken);
+}
+
+.rowOn {
+  background: var(--ember-50);
+  border-color: var(--ember-200);
+}
+
+.rowOn:hover:not(.rowDisabled) {
+  background: var(--ember-50);
+}
+
+.rowDisabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.checkbox {
+  margin-top: 3px;
+  accent-color: var(--ember-400);
+  cursor: inherit;
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.url {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.topicTag {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bord-50, var(--bg-sunken));
+  color: var(--bord-600, var(--ink-1));
+}
+
+.counter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin: 0;
+}
+
+.footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.ghost,
+.primary {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms),
+              filter var(--dur-fast, 120ms);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--border-default);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+
+.primary {
+  background: var(--ember-400);
+  color: var(--text-on-accent);
+  border: 1px solid var(--ember-400);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.ghost:disabled,
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

@@ -37,6 +37,87 @@
   color: var(--ink-3);
 }
 
+/* ── Mode banner ─────────────────────────────────────────────────
+   Toggle между автоматическим и ручным режимом. Спокойная карточка
+   на --bg-surface с описанием слева и pill-переключателем справа.
+   Никаких bounce'ов и springs — по дизайн-системе «продукт не виляет». */
+
+.modeBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  margin-bottom: 32px;
+}
+
+.modeText {
+  flex: 1;
+  min-width: 0;
+}
+
+.modeTitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-0);
+  margin-bottom: 4px;
+}
+
+.modeDesc {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* Pill-переключатель: два сегмента с тонким бордером. */
+.modeToggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.modeOption {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.modeOption:hover:not(:disabled):not(.modeOptionActive) {
+  color: var(--ink-0);
+}
+
+.modeOption:focus-visible {
+  outline: 2px solid var(--bord-400);
+  outline-offset: 2px;
+}
+
+.modeOption:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.modeOptionActive {
+  background: var(--bord-400);
+  color: #ffffff;
+}
+
+.modeOptionActive:hover {
+  background: var(--bord-400);
+}
+
 /* ── Секции ─────────────────────────────────────────────────────── */
 
 .section {
@@ -123,6 +204,156 @@
   color: var(--ink-3);
 }
 
+/* ── Слайдер веса (manual режим) ──────────────────────────────────
+   Кастомный <input type="range">. Полоса слайдера повторяет визуал
+   .weightBarWrap из auto-режима: ember-fill слева до thumb'а через
+   linear-gradient + CSS-переменную --fill, неактивная заливка справа.
+   Цвет fill'а зависит от веса (горячий/средний/холодный) через class
+   .barHot/.barMid/.barCold — они задают currentColor, а gradient
+   использует currentColor (трюк позволяет менять цвет одной строкой). */
+
+.weightSlider {
+  flex: 1;
+  height: 18px; /* выше .weightBarWrap (8px), чтобы было где «взяться» */
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  /* CSS-переменную --fill подставляет компонент из inline style. */
+  --fill: 50%;
+  outline: none;
+  padding: 0;
+  margin: 0;
+}
+
+.weightSlider:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.weightSlider:focus-visible {
+  /* Фокус показываем не на самом input'е (слайдер не «прямоугольный»),
+     а через outline на thumb'е — реализовано в правилах thumb'а ниже. */
+  outline: none;
+}
+
+/* WebKit (Safari, Chrome, новые версии большинства браузеров).
+   ::-webkit-slider-runnable-track — сама полоса. */
+.weightSlider::-webkit-slider-runnable-track {
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    currentColor 0%,
+    currentColor var(--fill),
+    var(--bg-sunken) var(--fill),
+    var(--bg-sunken) 100%
+  );
+  border-radius: 999px;
+}
+
+/* Thumb — небольшой круг ember-цвета. */
+.weightSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--bord-400);
+  /* Смещение по вертикали, чтобы thumb центрировался на 8px-track'е
+     при общей высоте input'а 18px (track 8px + 5px вертикальный отступ). */
+  margin-top: -4px;
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.weightSlider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+.weightSlider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(217, 112, 26, 0.18);
+}
+
+/* Firefox использует ::-moz-range-track и ::-moz-range-thumb. */
+.weightSlider::-moz-range-track {
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    currentColor 0%,
+    currentColor var(--fill),
+    var(--bg-sunken) var(--fill),
+    var(--bg-sunken) 100%
+  );
+  border-radius: 999px;
+  border: none;
+}
+
+.weightSlider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--bord-400);
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.weightSlider::-moz-range-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+.weightSlider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(217, 112, 26, 0.18);
+}
+
+/* Слайдер использует currentColor для fill'а — класс задаёт цвет.
+   Те же варианты «температуры», что и у статичных полос. */
+.weightSlider.barHot { color: var(--bord-400); }
+.weightSlider.barMid { color: var(--bord-200); }
+.weightSlider.barCold { color: var(--ink-4); }
+
+/* ── Кнопка удаления темы (manual режим) ───────────────────────── */
+
+.removeButton {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-3);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  padding: 0;
+}
+
+.removeButton:hover:not(:disabled) {
+  background: var(--bord-50);
+  color: var(--bord-600);
+  border-color: var(--bord-200);
+}
+
+.removeButton:focus-visible {
+  outline: 2px solid var(--bord-400);
+  outline-offset: 2px;
+}
+
+.removeButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
 /* ── Чипы активных тем (по preview/11-chips-tags.html) ──────────── */
 
 .chips {
@@ -150,6 +381,126 @@
   background: var(--bord-50);
   border-color: var(--bord-200);
   color: var(--bord-600);
+}
+
+/* ── Расширить интересы (чипы-кнопки + действие) ────────────────── */
+
+/* Сетка чипов. Тот же визуальный язык, что в RegisterPage (шаг 2),
+   но реализован классами вместо inline-стилей — InterestsPage относится
+   к production-страницам, в правилах кода CLAUDE.md.13 это требование. */
+.chipBtnGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Чип-кнопка в «невыбранном» состоянии — повторяет .chip (статичный span),
+   но добавляет интерактивные состояния hover/focus/active. */
+.chipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.chipBtn:hover:not(:disabled) {
+  border-color: var(--bord-200);
+  color: var(--ink-0);
+}
+
+.chipBtn:focus-visible {
+  outline: 2px solid var(--bord-400);
+  outline-offset: 2px;
+}
+
+.chipBtn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* Выбранный чип — то же оформление, что у .chipExplicit (бордо-фон). */
+.chipBtnSelected {
+  background: var(--bord-50);
+  border-color: var(--bord-200);
+  color: var(--bord-600);
+}
+
+.chipBtnSelected:hover:not(:disabled) {
+  border-color: var(--bord-400);
+}
+
+/* Строка действия — счётчик слева, основная кнопка справа. */
+.expandActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.expandCounter {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* Кнопка «Добавить» — ember primary, как в Регистрации. */
+.expandAddButton {
+  padding: 8px 16px;
+  background: var(--ember-400);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+
+.expandAddButton:hover:not(:disabled) {
+  background: var(--ember-500);
+}
+
+.expandAddButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Пустое состояние «нечего добавлять» и состояние ошибки сервиса. */
+.expandEmpty {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 12;
+  padding: 8px 0;
+}
+
+.expandError {
+  font-size: 12px;
+  color: #b04a3a;
+  background: rgba(176, 74, 58, 0.06);
+  border: 1px solid rgba(176, 74, 58, 0.18);
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+.expandSuccess {
+  font-size: 12px;
+  color: var(--bord-600);
+  margin-top: 4px;
 }
 
 /* ── Пояснение к формуле ────────────────────────────────────────── */

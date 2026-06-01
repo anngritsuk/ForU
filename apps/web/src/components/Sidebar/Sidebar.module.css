@@ -6,7 +6,7 @@
 .sidebar {
   width: 240px;
   flex-shrink: 0;
-  background: var(--paper-1, var(--bg-surface));
+  background: var(--bg-surface);
   border-right: 1px solid var(--border-subtle);
   padding: 14px 10px 10px;
   display: flex;
@@ -130,20 +130,59 @@
 }
 
 /* ── Профиль пользователя ──────────────────────────────────── */
+/*
+   Контейнер блока. Сама подсветка (фон --ember-50 / hover) живёт на
+   двух дочерних кнопках — .profileMain (открыть профиль) и .profileLogout
+   (открыть LogoutModal). Это даёт раздельный hover и корректную
+   семантику: один <button> на каждое действие, как требует доступность.
+*/
 .profile {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px;
+  gap: 4px;
+  padding-top: 8px;
   margin-top: 8px;
   border-top: 1px solid var(--border-subtle);
+}
+
+/* Активное состояние «мы на /profile» — мягкая ember-подложка под
+   основной частью блока. Не растягиваем на всю строку, чтобы кнопка
+   логаута не выглядела «выбранной». */
+.profileActive .profileMain {
+  background: var(--ember-50, var(--bord-50));
+}
+
+.profileActive .profileName {
+  color: var(--ember-600, var(--bord-500));
+}
+
+.profileMain {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
   border-radius: 6px;
   cursor: pointer;
   transition: background var(--dur-fast, 120ms);
+  text-align: left;
+  min-width: 0;
+  font: inherit;
 }
 
-.profile:hover {
+.profileMain:hover {
   background: var(--bg-sunken);
+}
+
+.profileActive .profileMain:hover {
+  background: var(--ember-50, var(--bord-50));
+}
+
+.profileMain:focus-visible {
+  outline: 2px solid var(--bord-400);
+  outline-offset: 2px;
 }
 
 .avatar {
@@ -201,4 +240,23 @@
 .profileCog {
   color: var(--ink-3);
   font-size: 14px;
+}
+
+/* Кнопка «Выйти» — иконка справа в блоке профиля.
+   Делаем её плоской, без рамки, чтобы вписывалась в макет:
+   визуально это «иконка», а семантически — button (для accessibility). */
+.profileLogout {
+  background: transparent;
+  border: none;
+  color: var(--ink-3);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background var(--dur-fast, 120ms), color var(--dur-fast, 120ms);
+}
+
+.profileLogout:hover {
+  background: var(--bg-app);
+  color: var(--ember-500);
 }

@@ -1,0 +1,96 @@
+<mxfile>
+  <diagram id="auth-2-2" name="Refresh-flow">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="lane-client" value="Клиент (api/client.ts)" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="320" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-api" value="REST API (Express + requireAuth)" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="320" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-db" value="MongoDB (sessions)" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="720" y="40" width="320" height="780" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1" value="1. Запрос с access-JWT (просрочен)&#10;cookie: token, refresh_token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="280" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2" value="2. requireAuth: подпись не прошла&#10;либо exp в прошлом" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="170" width="280" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3" value="3. Ответ 401 Unauthorized" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="250" width="280" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4" value="4. Перехват 401, разделяемый&#10;in-flight Promise для всех&#10;параллельных запросов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="316" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5" value="5. POST /auth/refresh&#10;cookie: refresh_token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="406" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6" value="6. sha256(refresh) → поиск Session&#10;по refreshTokenHash" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="478" width="280" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7" value="Session жива?&#10;(не TTL, не отозвана)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="478" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s8" value="7а. Новый access-JWT (15 мин)&#10;Set-Cookie: token&#10;200 OK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="580" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s9" value="8а. Резолв общего Promise,&#10;повтор исходного запроса → 200 OK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="660" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s10" value="7б. 401 Unauthorized&#10;(refresh мёртв или сессия&#10;отозвана с другого устройства)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="760" y="600" width="270" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s11" value="8б. Редирект на /login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;strokeWidth=1;dashed=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="1" source="s6" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7yes" value="да" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s7" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7no" value="нет" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;dashed=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s7" target="s10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8a" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;" edge="1" parent="1" source="s8" target="s9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8b" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;dashed=1;" edge="1" parent="1" source="s10" target="s11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

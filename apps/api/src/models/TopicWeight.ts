@@ -18,6 +18,17 @@ export interface ITopicWeight extends Document {
   weight: number;
   /** Была ли тема выбрана пользователем явно при регистрации. */
   explicit: boolean;
+  /**
+   * «Тихая» (заглушённая) тема: пользователь удалил её из профиля интересов
+   * через крестик в InterestsPage. Soft-delete вместо физического удаления,
+   * чтобы автомат в applyDelta() не возвращал её обратно при следующем
+   * click/save/read по статье с этой темой.
+   *
+   * Восстановление: пока не реализовано, но при «расширении интересов»
+   * через POST /interests/explicit мы сбрасываем muted в false — так что
+   * пользователь может «вернуть» тему, повторно её выбрав.
+   */
+  muted: boolean;
   updatedAt: Date;
 }
 
@@ -27,6 +38,7 @@ const TopicWeightSchema = new Schema<ITopicWeight>(
     topic: { type: String, required: true },
     weight: { type: Number, default: 0.5, min: 0, max: 1 },
     explicit: { type: Boolean, default: false },
+    muted: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

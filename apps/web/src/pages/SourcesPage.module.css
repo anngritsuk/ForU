@@ -1,11 +1,12 @@
 /* ====================================================================
-   SourcesPage — стили экрана управления источниками.
-   Перенесены из preview/15-source-rows.html и preview/17-empty-state.html.
+   SourcesPage — стили экрана управления источниками (v2).
+   v2 добавляет: поиск, фильтры по категориям, OPML notice,
+   статус 'updating' с пульсацией, category tag в строке.
    Кнопки — по preview/09-buttons.html (primary / ghost / danger).
    ==================================================================== */
 
 .page {
-  max-width: 880px;
+  max-width: 960px;
   margin: 0 auto;
   padding-bottom: 48px;
 }
@@ -35,6 +36,156 @@
 .subtitle {
   font-size: 13px;
   color: var(--ink-2);
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── OPML notice (toast под шапкой) ─────────────────────────────── */
+
+.opmlNotice {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.opmlNoticeOk {
+  background: var(--moss-bg);
+  color: var(--moss);
+  border: 1px solid rgba(85, 110, 60, 0.25);
+}
+
+.opmlNoticeErr {
+  background: var(--rust-bg);
+  color: var(--rust);
+  border: 1px solid rgba(156, 58, 43, 0.25);
+}
+
+.opmlNoticeClose {
+  background: transparent;
+  border: none;
+  color: currentColor;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0.6;
+}
+
+.opmlNoticeClose:hover {
+  opacity: 1;
+}
+
+/* ── Поиск + фильтры категорий ──────────────────────────────────── */
+
+.filters {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  color: var(--ink-3);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.search {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 8px 32px 8px 30px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  color: var(--ink-0);
+  box-sizing: border-box;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--bord-300);
+  background: var(--paper-1);
+  box-shadow: 0 0 0 3px var(--bord-50);
+}
+
+.search::placeholder {
+  color: var(--ink-3);
+}
+
+.searchClear {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--ink-3);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.searchClear:hover {
+  background: var(--bg-sunken);
+  color: var(--ink-1);
+}
+
+.catChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.catChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.catChip:hover:not(.catChipActive) {
+  background: var(--bg-sunken);
+}
+
+.catChipActive {
+  background: var(--bord-400);
+  border-color: var(--bord-400);
+  color: var(--text-on-accent);
+}
+
+.catChipCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.75;
+  font-weight: 600;
 }
 
 /* ── Кнопки (по preview/09-buttons.html) ───────────────────────── */
@@ -105,68 +256,7 @@
   font-size: 12px;
 }
 
-/* ── Форма добавления ───────────────────────────────────────────── */
-
-.addForm {
-  margin-top: 16px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.input {
-  padding: 8px 12px;
-  border: 1px solid var(--border-default);
-  border-radius: 6px;
-  background: var(--paper-0);
-  font-size: 13px;
-  font-family: var(--font-body);
-  color: var(--ink-0);
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.input::placeholder {
-  color: var(--ink-3);
-}
-
-.input:focus {
-  outline: none;
-  border-color: var(--bord-300);
-  box-shadow: 0 0 0 3px var(--bord-50);
-}
-
-.select {
-  padding: 8px 12px;
-  border: 1px solid var(--border-default);
-  border-radius: 6px;
-  background: var(--paper-0);
-  font-size: 13px;
-  font-family: var(--font-body);
-  color: var(--ink-0);
-  cursor: pointer;
-}
-
-.select:focus {
-  outline: none;
-  border-color: var(--bord-300);
-}
-
-.formRow {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.formError {
-  font-size: 12px;
-  color: var(--rust);
-  margin: 0;
-}
+/* ── Ошибка загрузки ────────────────────────────────────────────── */
 
 .pageError {
   font-size: 13px;
@@ -205,6 +295,62 @@
   user-select: none;
   flex-shrink: 0;
   letter-spacing: -2px;
+}
+
+/* Handle, когда DnD выключен (активны фильтры). Чтобы пользователь
+   понимал, почему перетащить не получается. */
+.handleDisabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ── Drag-and-drop состояния строк ───────────────────────────────
+   - rowDragging: тащимая прямо сейчас строка — приглушается, чтобы
+     визуально отделить «то, что улетит» от «куда летит».
+   - rowDropAbove: над этой строкой будет вставка. Рисуем тонкую
+     горизонтальную линию через ::before (без сдвига layout).
+   Курсор grabbing задаём на :active.row, чтобы во время drag-сессии
+   браузер сам показывал «движение». */
+.row:active {
+  cursor: grabbing;
+}
+
+.rowDragging {
+  opacity: 0.45;
+}
+
+.rowDropAbove {
+  position: relative;
+}
+.rowDropAbove::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--bord-400);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Хвостовая drop-зона под последней строкой. По умолчанию невидима,
+   но захватывает события dragover/drop. Активная — рисует ту же линию,
+   что и у rowDropAbove, но снизу. */
+.dropTail {
+  height: 12px;
+  position: relative;
+}
+.dropTailActive::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--bord-400);
+  border-radius: 999px;
+  pointer-events: none;
 }
 
 /* Цветной квадрат с первой буквой вместо favicon. */
@@ -328,6 +474,34 @@
   color: var(--slate-400);
 }
 
+.badgeUpdating {
+  background: var(--bord-50);
+  color: var(--bord-400);
+}
+
+/* Пульсирующая точка для статуса 'updating' — мягкое opacity-моргание,
+   не дёргается (по дизайн-системе «продукт не виляет»). */
+.dotPulse {
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* Тэг категории в строке источника — компактный, без рамки. */
+.catTag {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--bg-sunken);
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
 /* ── Действия строки ────────────────────────────────────────────── */
 
 .rowActions {
@@ -377,4 +551,33 @@
   font-style: italic;
   font-variation-settings: 'opsz' 14;
   margin-bottom: 4px;
+}
+
+/* ── Пустое состояние фильтра ───────────────────────────────────── */
+
+.emptyFilter {
+  margin-top: 16px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-default);
+  border-radius: 10px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.emptyFilterTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-0);
+  font-variation-settings: 'opsz' 18;
+}
+
+.emptyFilterMsg {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-bottom: 6px;
 }

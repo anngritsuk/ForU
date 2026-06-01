@@ -1,0 +1,105 @@
+/* ====================================================================
+   ArchiveAllModal — подтверждение массового удаления закладок.
+   Стилистически близко к DeleteAccountModal (та же ширина и шапка-с-иконкой),
+   но в основной кнопке используем нейтральный bord-400, а не rust:
+   массовое удаление закладок — обратимо в отличие от удаления аккаунта,
+   и опасной красной палитры не заслуживает.
+   ==================================================================== */
+
+.container {
+  width: 480px;
+  max-width: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--bord-50, var(--bg-sunken));
+  color: var(--bord-400);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink-0);
+  margin: 0 0 4px;
+  font-variation-settings: 'opsz' 36;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.error {
+  font-size: 13px;
+  color: var(--rust);
+  background: var(--rust-bg);
+  border: 1px solid rgba(156, 58, 43, 0.2);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+
+.footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.ghost,
+.primary {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms), filter var(--dur-fast, 120ms);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--border-default);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+
+.primary {
+  background: var(--bord-400);
+  color: var(--text-on-accent);
+  border: 1px solid var(--bord-400);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.ghost:disabled,
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

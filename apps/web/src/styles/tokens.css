@@ -155,6 +155,121 @@
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --dur-slow: 320ms;
+
+  /* ---------- Fixed (theme-invariant) tokens ----------
+     Эти цвета НЕ должны инвертироваться при переключении темы.
+     Используются в местах, где смысл всегда один и тот же:
+     белый текст на акцентной красной кнопке (bord-400/rust) — тёмная
+     тема не меняет цвет фона кнопки, поэтому и цвет текста на ней
+     должен оставаться светлым. Без этого токена `color: var(--paper-1)`
+     перестало бы работать после dark-override --paper-1. */
+  --text-on-accent: #FBF7EF;
+  /* «Всегда тёмный» для always-dark экранов (GoodbyeScreen, AnalyticsPage)
+     — заменяет старые `var(--paper-1)` (там это значило «белый-на-night»). */
+  --always-paper: #F4EFE4;
+  --always-dim:   #B5AFA3;
+}
+
+/* =========================================================================
+   Dark theme (CLAUDE.md 6.8 → preferences.theme = 'ink' | 'auto').
+
+   Применяется через атрибут [data-theme="ink"] на <html>, который
+   проставляет ThemeProvider (apps/web/src/theme/ThemeContext.tsx).
+   Источник правды: user.preferences.theme → localStorage['foru-theme']
+   → дефолт 'paper'. Режим 'auto' читает prefers-color-scheme и
+   проставляет 'ink' или 'paper' (никакого CSS @media — провайдер сам).
+
+   Архитектурное решение — переопределяем И семантические токены
+   (--bg-*, --fg-*, --border-*, --accent*, --link*, тени), И сырые
+   --paper-* / --ink-* (это даёт автоматическое переключение для
+   ~190 мест в проекте, где CSS пишет color: var(--ink-1) и т.п. без
+   семантического слоя). Чтобы не сломать «всегда-белый текст на
+   бордо-кнопке» (21 место) и «белый ✓ на красном чекбоксе»,
+   введён отдельный токен --text-on-accent в :root, который НЕ
+   переопределяется dark-темой. Миграция: `color: var(--paper-1)`
+   на акцентной кнопке → `color: var(--text-on-accent)`.
+
+   Always-dark экраны (AnalyticsPage, GoodbyeScreen) используют
+   --night-* и --always-paper / --always-dim — они выглядят
+   одинаково в обеих темах, потому что концептуально это «всегда
+   тёмное» (комната для аналитики, прощальный экран на чёрном).
+   ========================================================================= */
+
+[data-theme="ink"] {
+  /* Primitive overrides — почти весь UI ходит за цветами через сырые
+     paper и ink токены (исторически старше семантического слоя). Без
+     инверсии тёмная тема работала бы только в App.module.css и нескольких
+     местах с семантическими bg / fg. Инверсия — единственный
+     масштабируемый путь. */
+  --paper-0: #1C1A17;       /* App background — warm near-black */
+  --paper-1: #26221E;       /* Card / panel surface */
+  --paper-2: #2E2925;       /* Elevated, modals */
+  --paper-edge: #322D27;    /* Dividers on dark */
+
+  --ink-0: #F3EEE3;         /* Primary text — warm off-white */
+  --ink-1: #D6CFC1;         /* Body text */
+  --ink-2: #9B948A;         /* Secondary, metadata */
+  --ink-3: #6E6862;         /* Tertiary, placeholder */
+  --ink-4: #4A453F;         /* Disabled, faint dividers */
+
+
+  /* Surfaces — warm near-black hierarchy.
+     bg-app (deepest) → bg-surface (cards) → bg-elevated (modals).
+     bg-sunken даже глубже bg-app — для сайдбара и press-состояний. */
+  --bg-app: #1C1A17;
+  --bg-surface: #26221E;
+  --bg-elevated: #2E2925;
+  --bg-sunken: #15130F;
+
+  /* Foreground — warm off-white hierarchy.
+     fg-primary (ярче всего, для заголовков) → fg-disabled (приглушённый). */
+  --fg-primary: #F3EEE3;
+  --fg-body: #D6CFC1;
+  --fg-secondary: #9B948A;
+  --fg-tertiary: #6E6862;
+  --fg-disabled: #4A453F;
+
+  /* Accent — основной bordeaux работает на обеих темах для bg-кнопок,
+     но как ЦВЕТ ТЕКСТА на dark bg #8B2E2E теряется. Поэтому
+     accent-text/accent-hover сдвинуты на bord-300 / bord-200 — те же
+     оттенки, что в светлой теме используются для hover. accent-soft
+     становится прозрачным красным (под dark surface). */
+  --accent: var(--bord-300);
+  --accent-hover: var(--bord-200);
+  --accent-soft: rgba(184, 96, 96, 0.16);
+  --accent-text: var(--bord-200);
+
+  /* Link → холодный slate, на dark sm читается как чуть приглушённый
+     голубоватый. */
+  --link: #8AA9B5;
+  --link-hover: #B0C8D2;
+
+  /* Borders — тёплые дарки, ступенчато увеличивая контраст. */
+  --border-subtle: #322D27;
+  --border-default: #423B33;
+  --border-strong: #6B5F55;
+
+  /* Soft accent backgrounds — bord-50/100 в светлой теме розоватые
+     (#F7ECEC). На dark они должны быть «тёмный bord-tinted surface».
+     Эти токены явно используют Sidebar (active nav item), LogoutModal
+     (option highlights), ProfilePage (tabs). */
+  --bord-50: rgba(184, 96, 96, 0.14);
+  --bord-100: rgba(184, 96, 96, 0.22);
+  --ember-50: var(--bord-50);
+  --ember-100: var(--bord-100);
+
+  /* Semantic backgrounds — moss/rust на dark должны быть приглушёнными,
+     не яркими (как в светлой теме #E6EBDB / #F2DBD4). */
+  --moss-bg: rgba(126, 156, 92, 0.16);
+  --rust-bg: rgba(197, 102, 78, 0.16);
+
+  /* Shadows — на dark background обычные тёплые тени почти не видны.
+     Делаем их чёрно-непрозрачнее, чтобы карточки сохраняли «подъём». */
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 1px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.65), 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 /* =========================================================================

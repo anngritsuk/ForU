@@ -1,0 +1,50 @@
+/* ====================================================================
+   Modal — затемнённый оверлей + центрированная карточка.
+
+   Оверлей покрывает весь viewport, фон полупрозрачно затемняет всё
+   нижележащее. Карточка по центру через flex. Анимация — короткий
+   fade у фона и pop у карточки, по дизайн-системе (180ms, ease-out).
+   ==================================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(26, 24, 20, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  animation: foru-modal-fade var(--dur-base, 180ms) var(--ease-out, ease) both;
+}
+
+.card {
+  background: var(--bg-elevated, var(--paper-2, #ffffff));
+  border-radius: var(--r-xl, 14px);
+  box-shadow: var(--shadow-lg);
+  max-width: 100%;
+
+  /* Прокрутка внутри карточки, если контент очень высокий —
+     модалка не уезжает за края viewport'а. */
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+
+  animation: foru-modal-pop var(--dur-base, 180ms) var(--ease-out, ease) both;
+}
+
+@keyframes foru-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes foru-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

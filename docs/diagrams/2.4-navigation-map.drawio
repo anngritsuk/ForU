@@ -1,0 +1,119 @@
+<mxfile>
+  <diagram id="nav-2-4" name="Карта экранов и навигация">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="guest" value="Гостевые экраны (GuestRoute)" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="280" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="reg" value="RegisterPage&#10;(3 шага: анкета → темы → источники)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="guest">
+          <mxGeometry x="20" y="50" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="LoginPage&#10;(+ 2FA-шаг при включённой)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="guest">
+          <mxGeometry x="20" y="130" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fp" value="ForgotPasswordPage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="guest">
+          <mxGeometry x="20" y="210" width="240" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="rp" value="ResetPasswordPage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="guest">
+          <mxGeometry x="20" y="270" width="240" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sb" value="Sidebar&#10;(общий контейнер навигации)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="80" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="prot" value="Защищённые экраны (ProtectedRoute)" style="swimlane;html=1;fontStyle=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=13;startSize=28;fillColor=#FBF7EF;strokeColor=#3B362D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="720" y="40" width="340" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="feed" value="FeedPage&#10;+ Reading pane (split-view)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="50" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="src" value="SourcesPage&#10;(поиск, OPML, DnD, AddSourceModal)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="110" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="int" value="InterestsPage&#10;(auto / manual режимы)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="170" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="saved" value="SavedPage&#10;+ Reading pane + ArchiveAllModal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="230" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="an" value="AnalyticsPage&#10;(hero + 5 блоков, тёмный фон)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="290" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="prof" value="ProfilePage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;fontStyle=1;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="370" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tab1" value="Аккаунт" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="420" width="70" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tab2" value="Чтение" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;" vertex="1" parent="prot">
+          <mxGeometry x="98" y="420" width="70" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tab3" value="Уведомления" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;" vertex="1" parent="prot">
+          <mxGeometry x="176" y="420" width="90" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tab4" value="Безопасность" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=11;" vertex="1" parent="prot">
+          <mxGeometry x="20" y="462" width="100" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="ce" value="ConfirmEmailPage&#10;(подтверждение по ссылке)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF7EF;strokeColor=#3B362D;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;dashed=1;" vertex="1" parent="prot">
+          <mxGeometry x="140" y="462" width="180" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lgm" value="LogoutModal&#10;(подтверждение выхода)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E5;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="380" width="240" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="goodbye" value="GoodbyeScreen&#10;(переходный, --night-0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16140F;strokeColor=#D9701A;strokeWidth=2;fontColor=#FBF7EF;fontFamily=Inter Tight,Arial;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="470" width="240" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-sb-feed" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;" edge="1" parent="1" source="sb" target="feed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sb-src" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="1" source="sb" target="src">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sb-int" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="1" source="sb" target="int">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sb-sv" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="1" source="sb" target="saved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sb-an" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;" edge="1" parent="1" source="sb" target="an">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sb-prof" value="клик по профильному блоку" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=10;" edge="1" parent="1" source="sb" target="prof">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-sb-lgm" value="иконка выхода" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=10;" edge="1" parent="1" source="sb" target="lgm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lgm-goodbye" value="POST /auth/logout" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=10;" edge="1" parent="1" source="lgm" target="goodbye">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-goodbye-login" value="продолжить" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="goodbye" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-reg-login" value="регистрация → логин" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;dashed=1;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="reg" target="sb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-login-sb" value="успешный вход" style="endArrow=classic;html=1;strokeColor=#D9701A;strokeWidth=2;fontColor=#1A1814;fontFamily=Inter Tight,Arial;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="login" target="sb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-fp-rp" style="endArrow=classic;html=1;strokeColor=#3B362D;strokeWidth=1;dashed=1;" edge="1" parent="1" source="fp" target="rp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="ember (D9701A) — основные пользовательские переходы&#10;ink (3B362D) — навигация Sidebar по главным экранам&#10;dashed — вспомогательные и переходные маршруты" style="text;html=1;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontColor=#3B362D;fontFamily=Inter Tight,Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="600" height="80" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

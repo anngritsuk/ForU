@@ -333,7 +333,7 @@ foru/
 │   └── ml/                     Python + FastAPI (ML-сервис)
 │       ├── main.py
 │       ├── parsers/            (rss, reddit, mastodon)
-│       ├── analyzers/          (эмбеддинги, классификация — post-defense)
+│       ├── analyzers/          (эмбеддинги, классификация тем)
 │       ├── requirements.txt
 │       └── Dockerfile
 │

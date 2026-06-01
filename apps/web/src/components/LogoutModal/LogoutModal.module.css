@@ -1,0 +1,245 @@
+/* ====================================================================
+   LogoutModal — содержимое модалки выхода.
+
+   Ширина карточки 480 px (на узких экранах схлопывается до 100%).
+   Структура: header (иконка + текст) → stats → options → footer.
+   Палитра — бордо (--bord-*) как у профиля и опасных действий.
+   ==================================================================== */
+
+.container {
+  width: 480px;
+  max-width: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Шапка ─────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--bord-50);
+  color: var(--bord-400);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-family: var(--font-body);
+}
+
+.headerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 36;
+  color: var(--ink-0);
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* ── Stat-плашка ──────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg-sunken);
+  border-radius: 10px;
+  padding: 14px 8px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  /* Тонкие разделители между блоками — добавляем border-right на всех,
+     кроме последнего, чтобы получить вертикальные линии между статами. */
+  border-right: 1px solid var(--border-subtle);
+  padding: 0 8px;
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 36;
+  color: var(--ink-0);
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+/* ── Опции (чекбоксы) ─────────────────────────────────────── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms);
+}
+
+.checkboxRow:hover {
+  background: var(--bg-sunken);
+}
+
+.checkboxRowOn {
+  background: var(--bord-50);
+}
+
+.checkboxRowOn:hover {
+  background: var(--bord-50);
+}
+
+/* Реальный input скрыт визуально, но доступен скринридеру и клавиатуре. */
+.checkboxInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Кастомный «квадратик» — рисуем мы, чтобы он совпадал по визуальному
+   языку с дизайн-системой (нет дефолтных синих галочек браузера). */
+.checkboxBox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1.5px solid var(--ink-3);
+  background: var(--paper-1);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-on-accent);
+  transition: background var(--dur-fast, 120ms), border-color var(--dur-fast, 120ms);
+  margin-top: 1px;
+}
+
+.checkboxRowOn .checkboxBox {
+  background: var(--bord-400);
+  border-color: var(--bord-400);
+}
+
+/* Видимая обводка фокуса — для пользователей, которые ходят по Tab. */
+.checkboxInput:focus-visible + .checkboxBox {
+  outline: 2px solid var(--bord-400);
+  outline-offset: 2px;
+}
+
+.checkboxText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.checkboxLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-0);
+}
+
+.checkboxHint {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* ── Подвал ────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost,
+.primary {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms), color var(--dur-fast, 120ms);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--border-default);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+
+.primary {
+  background: var(--bord-400);
+  color: var(--text-on-accent);
+  border: 1px solid var(--bord-400);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--bord-500);
+  border-color: var(--bord-500);
+}
+
+.ghost:disabled,
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,12 +1,53 @@
 /* ====================================================================
-   Стили FeedPage. Reading view max-width 680px — но лента шире (это
-   список карточек, не сама статья). Ограничим контейнер ~880px для
-   комфортного чтения списка на широких мониторах.
+   Стили FeedPage. Два режима:
+
+   1. По умолчанию — лента занимает всю ширину, max-width 880px.
+   2. .pageSplit (когда открыта статья в Reading pane) — CSS-grid на
+      две колонки: слева список (440px), справа — панель чтения.
+
+   Чтобы переключение между режимами не «дёргало» позицию скролла
+   списка, .listColumn в обоих режимах одинаково содержит .header и
+   .list. Grid просто меняет ширину контейнера.
    ==================================================================== */
 
 .page {
   max-width: 880px;
   margin: 0 auto;
+}
+
+/* Split-view: список слева, ReadingPane справа.
+   minmax(0, 1fr) у правой колонки — иначе flex/grid не даст ей сжаться
+   меньше intrinsic ширины контента (длинные слова в статьях). */
+.pageSplit {
+  max-width: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 20px;
+  /* Высота родителя — viewport минус паддинг shell'а;
+     ReadingPane живёт во второй колонке и сам управляет внутренним скроллом. */
+  height: calc(100vh - 48px);
+}
+
+/* На очень узких viewport'ах ужимаем список ещё сильнее — иначе
+   ReadingPane становится неудобно узким. */
+@media (max-width: 1100px) {
+  .pageSplit {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+}
+
+.listColumn {
+  /* В split-view список имеет свой скролл — чтобы шапка ленты
+     уезжала вместе с карточками, а не «висела» сверху. */
+  min-width: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.paneColumn {
+  min-width: 0;
+  height: 100%;
 }
 
 .header {
@@ -32,4 +73,66 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-4, 16px); /* Card grid gutters из README. */
+}
+
+/* Sentinel — невидимый элемент в конце списка, на который смотрит
+   IntersectionObserver. Высота нужна ненулевая, иначе observer не
+   успевает «увидеть» элемент при быстром скролле. */
+.sentinel {
+  height: 1px;
+  width: 100%;
+}
+
+/* Индикатор подгрузки следующей страницы. Сдержанный, под стиль
+   ленты — не «спиннер из крутящихся точек», а просто текст. */
+.loadingMore {
+  padding: var(--sp-4, 16px);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* Финальный блок «лента закончилась». Карточка с тёплым outline'ом,
+   без яркого CTA — это не повод торопить пользователя. */
+.endOfFeed {
+  margin-top: var(--sp-4, 16px);
+  padding: var(--sp-6, 24px) var(--sp-5, 20px);
+  border: 1px dashed var(--border-default, var(--ink-3));
+  border-radius: 10px;
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+.endOfFeedTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink-0);
+  margin-bottom: 6px;
+}
+
+.endOfFeedBody {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: var(--sp-4, 16px);
+  line-height: 1.5;
+}
+
+.endOfFeedButton {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default, var(--ink-3));
+  background: var(--bg-app);
+  color: var(--ink-0);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.endOfFeedButton:hover {
+  background: var(--ember-50);
+  border-color: var(--ember-300);
 }

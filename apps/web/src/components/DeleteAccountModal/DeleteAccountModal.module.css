@@ -1,0 +1,137 @@
+/* ====================================================================
+   DeleteAccountModal — модалка с защитой ввода email.
+   ==================================================================== */
+
+.container {
+  width: 480px;
+  max-width: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--rust-bg);
+  color: var(--rust);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink-0);
+  margin: 0 0 4px;
+  font-variation-settings: 'opsz' 36;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.confirmBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.confirmLabel {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.email {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-sunken);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--ink-0);
+}
+
+.input {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-app);
+  color: var(--ink-0);
+  transition: border-color var(--dur-fast, 120ms);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--rust);
+}
+
+.error {
+  font-size: 13px;
+  color: var(--rust);
+  background: var(--rust-bg);
+  border: 1px solid rgba(156, 58, 43, 0.2);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+
+.footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.ghost,
+.danger {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--border-default);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+
+.danger {
+  background: var(--rust);
+  color: var(--text-on-accent);
+  border: 1px solid var(--rust);
+}
+
+.danger:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.ghost:disabled,
+.danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

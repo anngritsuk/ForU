@@ -21,6 +21,18 @@
   background: var(--bg-elevated, var(--bg-surface));
 }
 
+/* Активное состояние: карточка открыта в Reading pane.
+   Чтобы пользователь, скроллящий ленту, не терял «где он» при выборе. */
+.cardActive {
+  border-color: var(--ember-300);
+  background: var(--ember-50);
+}
+
+.cardActive:hover {
+  border-color: var(--ember-400);
+  background: var(--ember-50);
+}
+
 /* ── Ember-полоса «температуры» ────────────────────────────── */
 .heatEdge {
   width: 3px;

@@ -1,0 +1,167 @@
+/* ====================================================================
+   GoodbyeScreen — финальный экран на тёмном фоне.
+
+   Полноэкранный, типография крупная, акценты — холодный бордо
+   (--bord-300) для italic-заголовка. Декоративные flow-линии в правом
+   верхнем углу — намёк на «поток».
+   ==================================================================== */
+
+.screen {
+  position: relative;
+  min-height: 100vh;
+  background: var(--night-0);
+  color: var(--always-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  overflow: hidden;
+}
+
+/* Декоративные SVG-линии в правом верхнем углу. Тонкие, бордовые,
+   прозрачность 0.07 — фоновый шум, не отвлекает от типографики. */
+.flowLines {
+  position: absolute;
+  top: 0;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  color: var(--bord-300);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+/* ── Status pill ──────────────────────────────────────────── */
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--always-dim);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--night-1);
+  border: 1px solid var(--night-edge);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bord-300);
+}
+
+/* ── Заголовок ────────────────────────────────────────────── */
+.heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144;
+  color: var(--always-paper);
+  margin: 0;
+}
+
+.headingItalic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--bord-300);
+  font-variation-settings: 'opsz' 144;
+}
+
+/* ── Italic-параграф ──────────────────────────────────────── */
+.summary {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--always-dim);
+  margin: 0;
+  max-width: 560px;
+}
+
+/* ── Stats strip ──────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  background: var(--night-1);
+  border: 1px solid var(--night-edge);
+  border-radius: 10px;
+  padding: 18px 8px;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-right: 1px solid var(--night-edge);
+  padding: 0 8px;
+}
+
+.statBox:last-child {
+  border-right: none;
+}
+
+.statBoxValue {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 36;
+  color: var(--always-paper);
+}
+
+.statBoxLabel {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--always-dim);
+}
+
+/* ── Кнопки ───────────────────────────────────────────────── */
+.primaryBtn {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: var(--bord-400);
+  color: var(--always-paper);
+  border: 1px solid var(--bord-400);
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms), border-color var(--dur-fast, 120ms);
+}
+
+.primaryBtn:hover {
+  background: var(--bord-500);
+  border-color: var(--bord-500);
+}
+
+.primaryBtn:focus-visible {
+  outline: 2px solid var(--bord-300);
+  outline-offset: 3px;
+}
+
+/* ── Foot ─────────────────────────────────────────────────── */
+.foot {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--always-dim);
+  margin-top: 8px;
+}

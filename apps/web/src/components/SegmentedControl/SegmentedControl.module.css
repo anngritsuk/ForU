@@ -1,0 +1,57 @@
+/* ====================================================================
+   SegmentedControl — пилл из нескольких опций.
+   ==================================================================== */
+
+.group {
+  display: inline-flex;
+  background: var(--bg-sunken);
+  border-radius: var(--r-pill);
+  padding: 3px;
+  gap: 0;
+}
+
+.groupDisabled {
+  opacity: 0.55;
+}
+
+.segment {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background var(--dur-fast, 120ms), color var(--dur-fast, 120ms),
+    box-shadow var(--dur-fast, 120ms);
+}
+
+.segment:hover:not(:disabled):not(.segmentActive) {
+  color: var(--ink-0);
+}
+
+.segmentActive {
+  background: var(--paper-1);
+  color: var(--ink-0);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-subtle);
+}
+
+.segment:disabled {
+  cursor: not-allowed;
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--bord-400);
+  outline-offset: 2px;
+}
+
+.icon {
+  font-size: 13px;
+  line-height: 1;
+}
